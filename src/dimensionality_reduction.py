@@ -13,6 +13,7 @@ def apply_pca(X, n_components):
     X_reduced = pca.fit_transform(X)
 
     return X_reduced, pca
+
 def get_explained_variance(pca):
     """
     Return the explained variance ratio of each
