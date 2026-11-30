@@ -18,9 +18,7 @@ def apply_kmeans(
     n_clusters=N_CLUSTERS,
     random_state=RANDOM_STATE
 ):
-    """
-    Apply K-Means clustering to the dataset.
-    """
+
 
     model = KMeans(
         n_clusters=n_clusters,
@@ -44,9 +42,6 @@ def apply_spectral_clustering(
     random_state=RANDOM_STATE,
     n_neighbors=SPECTRAL_N_NEIGHBORS
 ):
-    """
-    Apply Spectral Clustering to the dataset.
-    """
 
     model = SpectralClustering(
         n_clusters=n_clusters,

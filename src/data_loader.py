@@ -1,4 +1,3 @@
-
 import numpy as np
 import pandas as pd
 
@@ -12,7 +11,6 @@ BASE_URL = (
 
 
 def download_data():
-    """Download and save the original UCI dataset."""
 
     RAW_DATA_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -40,7 +38,6 @@ def download_data():
 
 
 def load_data():
-    """Load the dataset and separate features and labels."""
 
     download_data()
 

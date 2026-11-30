@@ -1,4 +1,3 @@
-
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -91,9 +90,7 @@ def main():
 
     print(df.to_string(index=False))
 
-    # ------------------------------------
     # Figure 1: Laplacian eigenvalues
-    # ------------------------------------
 
     plt.figure(figsize=(10, 6))
 
@@ -127,9 +124,7 @@ def main():
         dpi=300
     )
 
-    # ------------------------------------
     # Figure 2: Graph properties
-    # ------------------------------------
 
     fig, axes = plt.subplots(
         2, 2,
@@ -166,10 +161,7 @@ def main():
         dpi=300
     )
 
-    # ------------------------------------
     # Figure 3: Compare graph properties
-    # with actual clustering performance
-    # ------------------------------------
 
     summary = pd.read_csv(
         METRICS_DIR / "summary_results.csv"

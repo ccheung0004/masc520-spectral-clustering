@@ -1,4 +1,3 @@
-
 import numpy as np
 
 from scipy.optimize import linear_sum_assignment
@@ -13,11 +12,6 @@ from sklearn.metrics.cluster import contingency_matrix
 
 
 def clustering_accuracy(y_true, y_pred):
-    """
-    Calculate clustering accuracy using optimal
-    cluster-label matching.
-    """
-
     matrix = contingency_matrix(y_true, y_pred)
 
     row_ind, col_ind = linear_sum_assignment(
@@ -33,11 +27,6 @@ def clustering_accuracy(y_true, y_pred):
 
 
 def evaluate_clustering(X, y_true, y_pred, runtime):
-    """
-    Evaluate clustering performance using
-    internal and external evaluation metrics.
-    """
-
     ari = adjusted_rand_score(
         y_true, y_pred
     )

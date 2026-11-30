@@ -1,4 +1,3 @@
-
 import time
 import numpy as np
 import pandas as pd
@@ -189,12 +188,10 @@ def generate_figures(X, y, df, summary, saved_labels):
 
     print("\nGenerating final figures...")
 
-    # Explained variance
     _, pca_full = apply_pca(X, X.shape[1])
 
     plot_explained_variance(pca_full)
 
-    # Performance against number of dimensions
     for metric in METRICS:
 
         plot_dimension_comparison(
@@ -202,7 +199,6 @@ def generate_figures(X, y, df, summary, saved_labels):
             metric
         )
 
-    # Common 2D PCA projection
     X_2d, _ = apply_pca(X, 2)
 
     cluster_results = {
@@ -270,7 +266,6 @@ def main():
 
     start_time = time.perf_counter()
 
-    # Create output directories
     METRICS_DIR.mkdir(
         parents=True,
         exist_ok=True
@@ -281,16 +276,13 @@ def main():
         exist_ok=True
     )
 
-    # Load and preprocess data
     X, y = load_data()
     X = preprocess_data(X)
 
     print("Dataset shape:", X.shape)
 
-    # Run full experiment
     df, saved_labels = run_experiments(X, y)
 
-    # Summarize results
     summary = summarize_results(df)
 
     summary.to_csv(
@@ -298,7 +290,7 @@ def main():
         index=False
     )
 
-    # Identify best configurations
+
     best_results = identify_best_results(summary)
 
     best_results.to_csv(
@@ -325,7 +317,6 @@ def main():
         )
     )
 
-    # Generate visualizations
     generate_figures(
         X,
         y,
